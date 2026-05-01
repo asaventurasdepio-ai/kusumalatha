@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Store for Kanishka Net users including their unique 9-digit code.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Google UID or unique string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "uniqueCode": { "type": "string", "description": "Deterministic 9-digit code" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "uniqueCode"]
+    },
+    "Feedback": {
+      "title": "User Feedback",
+      "description": "Submissions from the feedback form.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "category": { "type": "string", "enum": ["General", "Feature", "Bug", "Partnership"] },
+        "message": { "type": "string" },
+        "rating": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Stores core user data and unique IDs."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": "Feedback",
+      "description": "Stores user feedback submissions."
+    }
+  }
+}

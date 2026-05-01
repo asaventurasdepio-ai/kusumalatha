@@ -1,0 +1,10 @@
+{
+  "name": "Kanishka Net",
+  "description": "Kanishka Net is a futuristic personal brand hub, featuring AI tools, video content, and a community feedback system.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "AI Assistant",
+    "Video Hub",
+    "Photo Editing Tools"
+  ]
+}
